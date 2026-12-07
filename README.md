@@ -45,7 +45,7 @@ BiteBox-main/
 └── assets/
     ├── icons/
     ├── images/
-    └── screenshots/
+    └── BiteBox-main/
         └── homepage.webp
 ```
 
