@@ -123,6 +123,3 @@ Menu records include fields such as name, price, category, rating, reviews, and 
 **Priyanka Kadam**  
 GitHub: [@Priyankakadam136](https://github.com/Priyankakadam136)
 
-## 📄 License
-
-No license file is currently included in this repository. Add a `LICENSE` file if you want to specify permissions for using, modifying, and distributing the project.
