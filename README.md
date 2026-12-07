@@ -1,31 +1,35 @@
-# BiteBox – Food Ordering Website
+# 🍔 BiteBox – Restaurant Food Ordering Website
 
-BiteBox is a multi-page food ordering website interface built with **HTML5, CSS3, and vanilla JavaScript**. Visitors can explore food items, browse categories, search the menu, add items to a shopping cart, and review an automatically calculated order summary. The project also demonstrates API-based menu management.
+BiteBox is a food ordering website interface designed to let visitors explore food options, browse the menu, add dishes to a shopping cart, and review their order total. The project is built with **HTML5, CSS3, and vanilla JavaScript**, with browser `localStorage` for cart/theme preferences and **MockAPI** for menu-item management.
 
-## Features
+<p align="center">
+  <img src="assets/images/BiteBox-main/homepage.webp" alt="BiteBox homepage preview" width="100%">
+</p>
 
-- Home page with popular dishes, service highlights, testimonials, and newsletter content.
-- Menu catalogue with category filtering, search, and add-to-cart actions.
-- Shopping cart with quantity updates, item removal, and clear-cart functionality.
-- Order summary with subtotal, delivery, packaging, discount, and total calculations.
-- Cart persistence through browser `localStorage` (`biteboxCart`).
-- Light/dark theme preference stored in `localStorage` (`biteboxTheme`).
-- Menu item create, read, update, and delete operations through MockAPI.
-- About page with mission, vision, team, and restaurant information.
-- Contact page with contact details, business hours, social links, and a message form.
+## ✨ Features
 
-## Technology Stack
+- **Home page:** Food-focused landing page with hero banner, calls to action, and restaurant highlights.
+- **Menu browsing:** View food items, search the menu, and filter items by category.
+- **Shopping cart:** Add items, update quantities, remove items, and clear the cart.
+- **Order summary:** Automatically calculates subtotal, delivery fee, packaging fee, discount, and final total.
+- **Cart persistence:** Stores cart data in browser `localStorage` using the `biteboxCart` key.
+- **Theme preference:** Saves the selected light/dark theme using the `biteboxTheme` key.
+- **Menu management:** Uses MockAPI to retrieve, create, update, and delete menu records.
+- **About page:** Shares restaurant information, mission, vision, and team details.
+- **Contact page:** Provides contact information and a message form.
 
-| Technology | Usage |
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
 |---|---|
-| HTML5 | Page structure and content |
+| HTML5 | Structure and content of the website pages |
 | CSS3 | Styling, layout, and responsive presentation |
-| Vanilla JavaScript | Interactions, cart logic, storage, forms, and API calls |
-| localStorage | Browser-side cart and theme persistence |
-| MockAPI | REST-style menu item CRUD operations |
-| Google Fonts | Typography |
+| JavaScript (Vanilla) | Menu interactions, search/filtering, cart logic, calculations, theme handling, and API requests |
+| Browser `localStorage` | Persists cart contents and theme preference in the browser |
+| MockAPI | External REST-style API for menu-item data and CRUD operations |
+| Google Fonts | Website typography |
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 BiteBox-main/
@@ -40,71 +44,85 @@ BiteBox-main/
 │   └── script.js
 └── assets/
     ├── icons/
-    └── images/
+    ├── images/
+    └── screenshots/
+        └── homepage.webp
 ```
 
-## Getting Started
+## 🚀 Run Locally
 
-1. Download or clone this repository.
-2. Open the project folder in Visual Studio Code or another code editor.
-3. Open `index.html` in a browser, or run the folder with a local server such as the VS Code **Live Server** extension.
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Priyankakadam136/BiteBox-Restaurant-Food-Ordering-Website.git
+   ```
+
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html` in your browser, or use the **Live Server** extension in VS Code.
 4. Navigate through the Home, Menu, Cart, About, and Contact pages.
 
-No package installation or build step is required by the current project.
+This is a front-end project and does not require a package installation or build command. An internet connection is needed for Google Fonts and the MockAPI-powered menu features.
 
-## Pages
+## 🧾 Pages
 
-| File | Purpose |
-|---|---|
-| `index.html` | Landing page and featured food content |
-| `menu.html` | Food catalogue, category filtering, search, and menu management |
-| `cart.html` | Shopping cart and order summary |
-| `about.html` | Restaurant information, mission, vision, and team |
-| `contact.html` | Contact information and message form |
+| Page | File | Description |
+|---|---|---|
+| Home | `index.html` | Landing page, featured content, and navigation to the menu |
+| Menu | `menu.html` | Menu catalogue, category filtering, search, and API menu management |
+| Cart | `cart.html` | Selected items, quantity controls, and order summary |
+| About | `about.html` | Restaurant story, mission, vision, and team information |
+| Contact | `contact.html` | Contact details and message form |
 
-## Cart Pricing Rules
+## 🛒 Cart Calculation
 
-The current JavaScript implements these demonstration pricing rules:
+The current implementation in `js/script.js` applies these sample pricing rules:
 
-- Delivery charge: **₹40** when the cart is not empty.
-- Packaging charge: **₹20** when the cart is not empty.
-- Discount: **10% of subtotal** when subtotal is greater than ₹500.
-- Final total: `subtotal + delivery + packaging - discount`.
+- **Subtotal:** Sum of each item's price multiplied by its quantity.
+- **Delivery charge:** ₹40 when the subtotal is greater than zero.
+- **Packaging charge:** ₹20 when the subtotal is greater than zero.
+- **Discount:** 10% of the subtotal when the subtotal is greater than ₹500.
+- **Final total:** Subtotal + delivery charge + packaging charge − discount.
 
-These are front-end rules, not live rates from a delivery or payment provider.
+These are demonstration rules defined in the front-end code; they are not live delivery or payment-provider rates.
 
-## Menu API
+## 🔌 MockAPI Integration
 
-The menu management code uses:
+The menu management functionality uses this endpoint:
 
-`https://6a86d1d070fbbd308f9857a5.mockapi.io/menu/menu`
+```text
+https://6a86d1d070fbbd308f9857a5.mockapi.io/menu/menu
+```
 
-It uses the following HTTP methods:
+The JavaScript uses the following HTTP methods:
 
 - `GET` – fetch menu records.
-- `POST` – create a menu record.
-- `PUT` – update a menu record.
-- `DELETE` – delete a menu record.
+- `POST` – add a menu record.
+- `PUT` – update an existing menu record.
+- `DELETE` – remove a menu record.
 
-Menu records contain name, price, category, rating, reviews, and image fields. API-backed features require an internet connection and availability of the configured MockAPI endpoint.
+Menu records include fields such as name, price, category, rating, reviews, and image. These API features depend on the external MockAPI service being available.
 
-## Notes and Limitations
+## ⚠️ Scope and Limitations
 
-- This repository contains a front-end implementation; no dedicated backend or database is included.
-- Cart and theme data are stored locally in the browser and are not synchronized across devices.
-- Authentication, payment processing, restaurant order submission, and live delivery tracking are not implemented.
-- The contact form has no configured server-side or email delivery integration.
-- Google Fonts and MockAPI require internet access.
-- Do not put private credentials or secrets in client-side JavaScript.
+- The repository contains a front-end implementation; it does not include a dedicated backend server or database.
+- Cart and theme preferences are stored in the current browser and are not synchronized across devices.
+- Secure user authentication, payment processing, restaurant order submission, and live delivery tracking are not implemented.
+- The contact form does not have a configured server-side or email-delivery integration.
+- Do not store private credentials or secrets in client-side JavaScript.
 
-## Possible Improvements
+## 🔮 Possible Future Improvements
 
 - Add a backend and database for users, menu items, and orders.
 - Implement secure authentication and role-based menu administration.
 - Add checkout and payment gateway integration.
-- Add order confirmation and delivery tracking.
-- Improve API response validation, error handling, accessibility, and automated testing.
+- Add order confirmation and delivery-status tracking.
+- Improve API error handling, validation, accessibility, and automated testing.
 
-## Author and License
+## 👩‍💻 Author
 
-Add your name, GitHub profile, and contact details before publishing. No license file is currently included; add a `LICENSE` file if you want to define reuse and distribution permissions.
+**Priyanka Kadam**  
+GitHub: [@Priyankakadam136](https://github.com/Priyankakadam136)
+
+## 📄 License
+
+No license file is currently included in this repository. Add a `LICENSE` file if you want to specify permissions for using, modifying, and distributing the project.
